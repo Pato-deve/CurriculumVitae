@@ -4,6 +4,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 /* ═══════════════════════════════════════════
    DESIGN SYSTEM — Archivio Portfolio
    ═══════════════════════════════════════════ */
@@ -51,7 +56,18 @@ body {
 
 .deferred-section {
   content-visibility: auto;
-  contain-intrinsic-size: 720px;
+  contain-intrinsic-size: auto 1400px;
+}
+
+@media (min-width: 768px) {
+  .deferred-section {
+    contain-intrinsic-size: auto 720px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
 }
 
 /* ═══ Tipografía utility ═══ */
@@ -158,9 +174,11 @@ body {
     box-shadow var(--transition-base);
 }
 
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
 }
 
 /* ═══ Link underline animation ═══ */
@@ -180,8 +198,10 @@ body {
   transition: width var(--transition-base);
 }
 
-.link-underline:hover::after {
-  width: 100%;
+@media (hover: hover) {
+  .link-underline:hover::after {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -194,9 +214,16 @@ body {
   .animate-slide-in-right,
   .reveal,
   .hover-lift,
-  .link-underline::after {
+  .link-underline::after,
+  .animate-pulse {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
+  }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1 !important;
     transform: none !important;
   }
 }

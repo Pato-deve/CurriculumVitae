@@ -52,12 +52,19 @@ export default function Home() {
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0a1128]"
+      >
+        Saltar al contenido
+      </a>
       <Header />
 
+      <main id="main">
       {/* ═══ HERO ═══ */}
       <section
         id="hero"
-        className="relative z-0 min-h-[80vh] flex items-center justify-center pt-16 mt-[-64px] pb-16"
+        className="relative z-0 min-h-[80svh] flex items-center justify-center pt-16 mt-[-64px] pb-16 overflow-x-clip"
       >
         <div className="absolute inset-0 z-0 bg-[#000000]">
           {heroImageSrc ? (
@@ -73,17 +80,17 @@ export default function Home() {
           ) : null}
           <ParticleVideoHero videoSources={heroVideoSources} />
           {/* Viñeta de degradado atmosférico para garantizar lecturabilidad extrema en el texto izquierdo */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-black/60 md:bg-transparent md:bg-gradient-to-r md:from-black/90 md:via-black/40 md:to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128] via-transparent to-transparent pointer-events-none" />
         </div>
 
-        <div className="relative z-90 w-full max-w-[1200px] mx-auto px-6 md:px-10 mt-16 pointer-events-none">
+        <div className="relative z-90 w-full max-w-[1200px] mx-auto px-6 md:px-10 md:mt-16 pointer-events-none">
           <div className="max-w-2xl py-8">
             <div className="animate-fade-in-up">
               <span className="text-xs font-semibold tracking-[0.2em] uppercase text-white/75 mb-4 block drop-shadow-sm">
                 Full Stack &bull; DevOps &bull; SysAdmin
               </span>
-              <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] text-white drop-shadow-md">
+              <h1 className="font-serif text-[2.75rem] sm:text-5xl md:text-7xl leading-[1.05] text-white drop-shadow-md">
                 Patricio
                 <br />
                 <span className="italic">Martinez.</span>
@@ -94,12 +101,13 @@ export default function Home() {
                 automatización e infraestructura.
               </p>
 
-              <div className="flex items-center gap-4 mt-6 pointer-events-auto">
+              <div className="flex items-center gap-1 mt-3 -mb-3 -ml-3 pointer-events-auto">
                 <a
                   href="https://github.com/Pato-deve"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/60 hover:text-white transition-colors duration-300"
+                  aria-label="GitHub de Patricio Martinez"
+                  className="inline-flex h-11 w-11 items-center justify-center text-white/85 hover:text-white transition-colors duration-300"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -115,7 +123,8 @@ export default function Home() {
                   href="https://www.linkedin.com/in/patriciomartinez-web"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/60 hover:text-white transition-colors duration-300"
+                  aria-label="LinkedIn de Patricio Martinez"
+                  className="inline-flex h-11 w-11 items-center justify-center text-white/85 hover:text-white transition-colors duration-300"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -151,6 +160,7 @@ export default function Home() {
 
       {/* ═══ PERFIL + CERTIFICACIONES ═══ */}
       <SectionAbout />
+      </main>
 
       {/* ═══ FOOTER ═══ */}
       <Footer />

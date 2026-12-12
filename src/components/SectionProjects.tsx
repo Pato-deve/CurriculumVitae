@@ -60,7 +60,7 @@ export default function SectionProjects({
               <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--text-muted)] mb-4 block">
                 Proyectos
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl leading-tight text-[var(--text-primary)]">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-[var(--text-primary)]">
                 Casos con foco real
               </h2>
             </div>
@@ -73,7 +73,7 @@ export default function SectionProjects({
 
         <RevealOnScroll className="delay-100">
           <article
-            className="bg-[var(--bg-dark)] rounded-[var(--radius-lg)] p-8 md:p-10 lg:p-12 text-[var(--text-inverse)] border border-white/10"
+            className="bg-[var(--bg-dark)] rounded-[var(--radius-lg)] p-6 sm:p-8 md:p-10 lg:p-12 text-[var(--text-inverse)] border border-white/10"
             style={{ boxShadow: "var(--shadow-hover)" }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-10 items-start">
@@ -129,7 +129,7 @@ export default function SectionProjects({
                   href={FEATURED_PROJECT.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
+                  className="mt-8 min-h-11 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
                 >
                   Ver proyecto
                   <svg
@@ -172,7 +172,7 @@ export default function SectionProjects({
               className={`delay-${(i + 2) * 100}`}
             >
               <article
-                className="group bg-[var(--bg-secondary)] rounded-[var(--radius-md)] p-8 hover-lift h-full flex flex-col border border-[var(--border)]"
+                className="group bg-[var(--bg-secondary)] rounded-[var(--radius-md)] p-6 sm:p-8 hover-lift h-full flex flex-col border border-[var(--border)]"
                 style={{ boxShadow: "var(--shadow-card)" }}
               >
                 <span className="text-xs font-mono text-[var(--text-muted)] mb-4">
@@ -190,7 +190,7 @@ export default function SectionProjects({
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
+                  className="mt-8 min-h-11 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
                 >
                   Ver proyecto
                   <svg
@@ -230,7 +230,7 @@ export default function SectionProjects({
               href="https://github.com/Pato-deve"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-widest uppercase border border-[var(--border-strong)] rounded-sm text-[var(--text-primary)] hover:bg-[var(--bg-dark)] hover:text-[var(--text-inverse)] transition-all duration-300"
+              className="min-h-11 inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-widest uppercase border border-[var(--border-strong)] rounded-sm text-[var(--text-primary)] hover:bg-[var(--bg-dark)] hover:text-[var(--text-inverse)] transition-all duration-300"
             >
               Ver más en GitHub
               <svg

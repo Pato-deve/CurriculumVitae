@@ -74,16 +74,16 @@ export default function SectionSkills() {
       className="scroll-mt-24 pb-28 md:pb-40 bg-[var(--bg-muted)] relative z-10 overflow-visible"
     >
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 relative z-30 pt-8 md:pt-12 lg:pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 items-start lg:-mt-44">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-start lg:-mt-44">
           <RevealOnScroll>
             <div
-              className="bg-[var(--bg-primary)] p-8 md:p-10 rounded-[var(--radius-lg)] shadow-xl relative mt-0 border border-[var(--border)]"
+              className="bg-[var(--bg-primary)] p-6 sm:p-8 md:p-10 rounded-[var(--radius-lg)] shadow-xl relative mt-0 border border-[var(--border)]"
               style={{ boxShadow: "var(--shadow-hover)" }}
             >
               <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--text-muted)] mb-4 block">
                 Stack Técnico
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl leading-tight text-[var(--text-primary)]">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-[var(--text-primary)]">
                 Herramientas
                 <br />y criterio
               </h2>

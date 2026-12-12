@@ -36,7 +36,7 @@ export default function SectionAbout() {
               <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--text-muted)] mb-4 block">
                 Perfil
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl leading-tight text-[var(--text-primary)] mb-8">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-[var(--text-primary)] mb-8">
                 Operación clara,
                 <br />
                 criterio técnico.
@@ -130,7 +130,7 @@ export default function SectionAbout() {
         </div>
 
         <RevealOnScroll className="delay-300">
-          <div className="mt-20 pt-16">
+          <div className="mt-12 pt-8 md:mt-20 md:pt-16">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
               <div>
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--text-muted)] mb-3 block">
@@ -159,7 +159,7 @@ export default function SectionAbout() {
                     href={cert.file}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group grid grid-cols-1 md:grid-cols-[auto_1fr_auto] items-start md:items-center gap-3 md:gap-6 px-4 py-4 md:px-6 md:py-5 border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--bg-muted)]/50 transition-colors duration-300"
+                    className="group grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-start lg:items-center gap-3 lg:gap-6 px-4 py-4 md:px-6 md:py-5 border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--bg-muted)]/50 transition-colors duration-300"
                   >
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--bg-muted)] border border-[var(--border-strong)] text-[var(--text-primary)] shrink-0">
@@ -182,16 +182,16 @@ export default function SectionAbout() {
                       </span>
                     </div>
 
-                    <div className="min-w-0 md:flex md:items-baseline md:gap-3">
-                      <h4 className="font-serif text-base md:text-lg leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-300 truncate">
+                    <div className="min-w-0 lg:flex lg:items-baseline lg:gap-3">
+                      <h4 className="font-serif text-base md:text-lg leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-300">
                         {cert.title}
                       </h4>
-                      <p className="text-sm text-[var(--text-secondary)] leading-relaxed truncate">
+                      <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                         {cert.issuer}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 md:justify-self-end">
+                    <div className="flex items-center gap-2 lg:justify-self-end">
                       <span className="inline-flex items-center rounded-full border border-[var(--border-strong)] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-[var(--text-secondary)] bg-[var(--bg-muted)]">
                         Verificado
                       </span>

@@ -38,48 +38,7 @@ export default function ParticleVideoHero({
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const reducedMotionRef = useRef(false);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const syncPlaybackPreference = () => {
-      reducedMotionRef.current = mediaQuery.matches;
-
-      const video = videoRef.current;
-      if (!video) return;
-
-      if (mediaQuery.matches) {
-        video.pause();
-        return;
-      }
-
-      if (!document.hidden && video.src) {
-        video.play().catch(() => { });
-      }
-    };
-
-    const handleVisibilityChange = () => {
-      const video = videoRef.current;
-      if (!video) return;
-
-      if (document.hidden || reducedMotionRef.current) {
-        video.pause();
-        return;
-      }
-
-      if (video.src) {
-        video.play().catch(() => { });
-      }
-    };
-
-    syncPlaybackPreference();
-    mediaQuery.addEventListener("change", syncPlaybackPreference);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", syncPlaybackPreference);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
+  // particleSize se mantiene por compatibilidad; el render ASCII no la usa.
 
   useEffect(() => {
     const video = videoRef.current;
@@ -98,6 +57,17 @@ export default function ParticleVideoHero({
     intervalRef.current = setInterval(() => {
       const video = videoRef.current;
       if (!video) return;
+
+      const nav = navigator as Navigator & {
+        connection?: { saveData?: boolean };
+      };
+      if (
+        reducedMotionRef.current ||
+        window.innerWidth < 768 ||
+        nav.connection?.saveData
+      ) {
+        return;
+      }
 
       currentIndexRef.current =
         (currentIndexRef.current + 1) % videoSources.length;
@@ -139,9 +109,9 @@ export default function ParticleVideoHero({
     const procCtx = procCanvas.getContext("2d", { willReadFrequently: true });
     if (!procCtx) return;
 
-    syncCanvasSize();
-    const resizeObserver = new ResizeObserver(() => syncCanvasSize());
-    resizeObserver.observe(canvas);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotionRef.current = mediaQuery.matches;
+    let visible = true;
 
     let processingHeight = Math.floor(processingWidth * 0.5625);
     const frameInterval = 1000 / fps;
@@ -154,15 +124,16 @@ export default function ParticleVideoHero({
       procCanvas.width = processingWidth;
       procCanvas.height = processingHeight;
       videoReadyRef.current = true;
-      if (!reducedMotionRef.current && !document.hidden) {
+      if (canAnimate()) {
         video.play().catch(() => { });
+      } else {
+        video.pause();
+        if (reducedMotionRef.current) renderVideo();
       }
     };
 
-    if (video) {
-      video.addEventListener("canplay", handleCanPlay);
-      if (video.readyState >= 3) handleCanPlay();
-    }
+    const canAnimate = () =>
+      visible && !document.hidden && !reducedMotionRef.current;
 
     // ═══ FALLBACK: fondo negro (transparente) mientras carga ═══
     const renderFallback = () => {
@@ -192,9 +163,10 @@ export default function ParticleVideoHero({
 
       ctx.clearRect(0, 0, w, h);
 
-      const scaleX = w / processingWidth;
-      const scaleY = h / processingHeight;
-      const fontSize = Math.max(scaleX * step * 0.9, 6);
+      const s = Math.max(w / processingWidth, h / processingHeight);
+      const offX = (w - processingWidth * s) / 2;
+      const offY = (h - processingHeight * s) / 2;
+      const fontSize = Math.max(s * step * 0.9, 6);
 
       ctx.font = `${fontSize}px monospace`;
       ctx.textAlign = "center";
@@ -217,8 +189,8 @@ export default function ParticleVideoHero({
             );
             const char = ASCII_CHARS[charIndex];
 
-            const drawX = x * scaleX + scaleX * step * 0.5;
-            const drawY = y * scaleY + scaleY * step * 0.5;
+            const drawX = offX + x * s + s * step * 0.5;
+            const drawY = offY + y * s + s * step * 0.5;
 
             ctx.globalAlpha = 0.5 + normalizedDark * 0.5;
             ctx.fillText(char, drawX, drawY);
@@ -247,11 +219,68 @@ export default function ParticleVideoHero({
       renderVideo();
     };
 
-    animFrameRef.current = requestAnimationFrame(loop);
+    const startLoop = () => {
+      if (animFrameRef.current) return;
+      animFrameRef.current = requestAnimationFrame(loop);
+    };
+
+    const stopLoop = () => {
+      if (!animFrameRef.current) return;
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = 0;
+    };
+
+    const applyState = () => {
+      if (canAnimate()) {
+        startLoop();
+        if (video && video.src && videoReadyRef.current) {
+          video.play().catch(() => { });
+        }
+        return;
+      }
+      stopLoop();
+      video?.pause();
+      if (reducedMotionRef.current && videoReadyRef.current) {
+        renderVideo();
+      } else if (reducedMotionRef.current) {
+        renderFallback();
+      }
+    };
+
+    const handleMotionChange = () => {
+      reducedMotionRef.current = mediaQuery.matches;
+      applyState();
+    };
+
+    syncCanvasSize();
+    const resizeObserver = new ResizeObserver(() => {
+      syncCanvasSize();
+      if (!animFrameRef.current && videoReadyRef.current && reducedMotionRef.current) {
+        renderVideo();
+      }
+    });
+    resizeObserver.observe(canvas);
+
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      applyState();
+    });
+    intersectionObserver.observe(canvas);
+
+    if (video) {
+      video.addEventListener("canplay", handleCanPlay);
+      if (video.readyState >= 3) handleCanPlay();
+    }
+    mediaQuery.addEventListener("change", handleMotionChange);
+    document.addEventListener("visibilitychange", applyState);
+    applyState();
 
     return () => {
-      cancelAnimationFrame(animFrameRef.current);
+      stopLoop();
+      intersectionObserver.disconnect();
       resizeObserver.disconnect();
+      mediaQuery.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", applyState);
       if (video) video.removeEventListener("canplay", handleCanPlay);
     };
   }, [fps, processingWidth, particleSize, threshold, step, syncCanvasSize]);

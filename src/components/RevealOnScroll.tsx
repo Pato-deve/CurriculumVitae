@@ -16,6 +16,9 @@ export default function RevealOnScroll({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
+    el.classList.add("reveal");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -32,7 +35,7 @@ export default function RevealOnScroll({
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`} style={style}>
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );

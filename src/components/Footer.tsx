@@ -17,9 +17,9 @@ export default function Footer() {
           </p>
           <a
             href="mailto:patriciomartineztrabajo@gmail.com"
-            className="inline-flex items-center gap-3 group text-white"
+            className="inline-flex items-center gap-3 group text-white max-w-full min-h-11"
           >
-            <span className="font-serif text-lg md:text-xl italic border-b border-white/35 group-hover:border-white transition-colors duration-300">
+            <span className="font-serif text-base sm:text-lg md:text-xl italic [overflow-wrap:anywhere] min-w-0 border-b border-white/35 group-hover:border-white transition-colors duration-300">
               patriciomartineztrabajo@gmail.com
             </span>
             <svg
@@ -32,7 +32,7 @@ export default function Footer() {
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="transition-transform duration-300 group-hover:translate-x-1"
+              className="hidden sm:block shrink-0 transition-transform duration-300 group-hover:translate-x-1"
             >
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
@@ -45,7 +45,8 @@ export default function Footer() {
               href="https://github.com/Pato-deve"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/72 hover:text-white transition-colors duration-300"
+              aria-label="GitHub de Patricio Martinez"
+              className="p-3 -m-3 text-white/72 hover:text-white transition-colors duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -61,7 +62,8 @@ export default function Footer() {
               href="https://www.linkedin.com/in/patriciomartinez-web"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/72 hover:text-white transition-colors duration-300"
+              aria-label="LinkedIn de Patricio Martinez"
+              className="p-3 -m-3 text-white/72 hover:text-white transition-colors duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
