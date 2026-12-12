@@ -39,13 +39,24 @@ export default function Footer() {
             </svg>
           </a>
 
+          <div className="mt-2">
+            <a
+              href="/docs/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center min-h-11 text-sm text-white/72 hover:text-white underline underline-offset-4 decoration-white/35 hover:decoration-white transition-colors duration-300"
+            >
+              Ver CV (PDF)
+            </a>
+          </div>
+
           {/* Links sociales */}
-          <div className="flex justify-center gap-6 mt-8">
+          <div className="flex justify-center gap-6 mt-6">
             <a
               href="https://github.com/Pato-deve"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub de Patricio Martinez"
+              aria-label="GitHub de Patricio Martínez"
               className="p-3 -m-3 text-white/72 hover:text-white transition-colors duration-300"
             >
               <svg
@@ -62,7 +73,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/patriciomartinez-web"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn de Patricio Martinez"
+              aria-label="LinkedIn de Patricio Martínez"
               className="p-3 -m-3 text-white/72 hover:text-white transition-colors duration-300"
             >
               <svg
@@ -81,7 +92,7 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-xs text-white/68">Buenos Aires, Argentina</span>
           <span className="text-xs text-white/68">
-            &copy; {new Date().getFullYear()} Patricio Martinez
+            &copy; {new Date().getFullYear()} Patricio Martínez
           </span>
         </div>
       </div>

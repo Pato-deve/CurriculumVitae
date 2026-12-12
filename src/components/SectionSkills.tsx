@@ -73,8 +73,10 @@ export default function SectionSkills() {
       id="skills"
       className="scroll-mt-24 pb-28 md:pb-40 bg-[var(--bg-muted)] relative z-10 overflow-visible"
     >
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 relative z-30 pt-8 md:pt-12 lg:pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-start lg:-mt-44">
+      <div className="pointer-events-none absolute left-0 right-0 top-0 h-24 md:h-32 bg-gradient-to-b from-[var(--bg-primary)] to-transparent" />
+
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 relative z-30 pt-24 md:pt-32">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-start">
           <RevealOnScroll>
             <div
               className="bg-[var(--bg-primary)] p-6 sm:p-8 md:p-10 rounded-[var(--radius-lg)] shadow-xl relative mt-0 border border-[var(--border)]"
@@ -88,13 +90,13 @@ export default function SectionSkills() {
                 <br />y criterio
               </h2>
               <p className="mt-6 text-sm leading-relaxed text-[var(--text-secondary)] max-w-sm">
-                Selecciono tecnologia por impacto real en producto y operacion:
+                Selecciono tecnología por impacto real en producto y operación:
                 menos complejidad innecesaria, mejor base para escalar.
               </p>
             </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-10 md:pt-16 lg:pt-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SKILL_CATEGORIES.map((cat, i) => (
               <RevealOnScroll
                 key={cat.title}

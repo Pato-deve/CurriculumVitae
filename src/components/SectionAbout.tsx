@@ -2,14 +2,14 @@ import RevealOnScroll from "./RevealOnScroll";
 
 const CERTIFICATIONS = [
   {
-    title: "Python fundamentals",
+    title: "Python Fundamentals",
     issuer: "Santander Open Academy",
-    file: "/certificates/Certificado Python Santander.pdf",
+    file: "/certificates/certificado-python-santander.pdf",
   },
   {
     title: "Escuela de Innovación",
     issuer: "ITBA",
-    file: "/certificates/ITBA Escuela de Innovación.pdf",
+    file: "/certificates/itba-escuela-de-innovacion.pdf",
   },
   {
     title: "Rally latinoamericano de innovación",
@@ -73,7 +73,7 @@ export default function SectionAbout() {
               </div>
 
               <p className="mt-10 text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                Fuera de pantalla: trekking, pesca y estrategia de marca.
+                Fuera de pantalla: trekking, pesca, estrategia de marca y ciberseguridad por curiosidad.
               </p>
             </div>
           </RevealOnScroll>
@@ -88,12 +88,12 @@ export default function SectionAbout() {
                   Ingeniería Informática
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)] mb-3">
-                  Universidad Nacional de José C. Paz (UNPAZ) &mdash; En curso
+                  Universidad Nacional de José C. Paz (UNPAZ): En curso
                 </p>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
                   <span className="text-xs text-[var(--text-secondary)]">
-                    Ingreso destacado &mdash; Top 12% del Ciclo de Inicio
+                    Ingreso destacado: Top 12% del Ciclo de Inicio
                     Universitario (2026)
                   </span>
                 </div>
@@ -104,7 +104,7 @@ export default function SectionAbout() {
                   Áreas de enfoque
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {["DevOps", "SysAdmin", "Ciberseguridad"].map((area) => (
+                  {["DevOps", "SysAdmin"].map((area) => (
                     <span
                       key={area}
                       className="text-sm px-4 py-2 rounded-full border border-[var(--border-strong)] text-[var(--text-secondary)] font-medium bg-[var(--bg-secondary)]"

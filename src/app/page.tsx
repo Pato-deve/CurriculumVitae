@@ -64,7 +64,7 @@ export default function Home() {
       {/* ═══ HERO ═══ */}
       <section
         id="hero"
-        className="relative z-0 min-h-[80svh] flex items-center justify-center pt-16 mt-[-64px] pb-16 overflow-x-clip"
+        className="relative z-0 min-h-[80svh] flex items-center justify-center pt-28 md:pt-16 mt-[-64px] pb-16 overflow-x-clip"
       >
         <div className="absolute inset-0 z-0 bg-[#000000]">
           {heroImageSrc ? (
@@ -93,7 +93,7 @@ export default function Home() {
               <h1 className="font-serif text-[2.75rem] sm:text-5xl md:text-7xl leading-[1.05] text-white drop-shadow-md">
                 Patricio
                 <br />
-                <span className="italic">Martinez.</span>
+                <span className="italic">Martínez.</span>
               </h1>
               <p className="mt-8 text-sm md:text-base leading-relaxed text-white/88 max-w-md drop-shadow-sm">
                 Construyendo soluciones sólidas desde la base de datos hasta el
@@ -101,12 +101,29 @@ export default function Home() {
                 automatización e infraestructura.
               </p>
 
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 pointer-events-auto">
+                <a
+                  href="#proyectos"
+                  className="min-h-11 inline-flex items-center justify-center px-6 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[#0a1128] hover:bg-white/85 transition-colors duration-300"
+                >
+                  Ver proyectos
+                </a>
+                <a
+                  href="/docs/cv.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-11 inline-flex items-center justify-center px-6 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm border border-white/50 text-white hover:bg-white hover:text-[#0a1128] transition-colors duration-300"
+                >
+                  Ver CV
+                </a>
+              </div>
+
               <div className="flex items-center gap-1 mt-3 -mb-3 -ml-3 pointer-events-auto">
                 <a
                   href="https://github.com/Pato-deve"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="GitHub de Patricio Martinez"
+                  aria-label="GitHub de Patricio Martínez"
                   className="inline-flex h-11 w-11 items-center justify-center text-white/85 hover:text-white transition-colors duration-300"
                 >
                   <svg
@@ -123,7 +140,7 @@ export default function Home() {
                   href="https://www.linkedin.com/in/patriciomartinez-web"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn de Patricio Martinez"
+                  aria-label="LinkedIn de Patricio Martínez"
                   className="inline-flex h-11 w-11 items-center justify-center text-white/85 hover:text-white transition-colors duration-300"
                 >
                   <svg
@@ -152,11 +169,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ SKILLS ═══ */}
-      <SectionSkills />
-
       {/* ═══ PROYECTOS ═══ */}
       <SectionProjects featuredImageSrc={featuredProjectImageSrc} />
+
+      {/* ═══ SKILLS ═══ */}
+      <SectionSkills />
 
       {/* ═══ PERFIL + CERTIFICACIONES ═══ */}
       <SectionAbout />

@@ -5,13 +5,13 @@ const FEATURED_PROJECT = {
   title: "LV Nutrition",
   status: "Cliente real · En desarrollo",
   description:
-    "Landing comercial para una marca de suplementacion deportiva que combina catalogo oficial, asesoramiento personalizado y llamados a la accion enfocados en conversion.",
+    "Landing comercial para una marca de suplementación deportiva que combina catálogo oficial, asesoramiento personalizado y llamados a la acción enfocados en conversión.",
   details:
-    "La experiencia prioriza claridad de compra, tono de marca premium y un recorrido rapido hacia WhatsApp para transformar trafico en consultas concretas.",
-  technologies: ["Next.js", "Catalogo", "WhatsApp", "Vercel"],
+    "La experiencia prioriza claridad de compra, tono de marca premium y un recorrido rápido hacia WhatsApp para transformar tráfico en consultas concretas.",
+  technologies: ["Next.js", "Catálogo", "WhatsApp", "Vercel"],
   highlights: [
-    "Catalogo extenso con categorias claras y stock inmediato.",
-    "Asesoria profesional integrada como argumento de conversion.",
+    "Catálogo extenso con categorías claras y stock inmediato.",
+    "Asesoría profesional integrada como argumento de conversión.",
     "Tono visual directo, comercial y orientado a resultados reales.",
   ],
   href: "https://www.lvnutrition.store",
@@ -23,18 +23,18 @@ const PROJECTS = [
     description:
       "Agencia de desarrollo web con animaciones modernas, planes de pago y contacto.",
     technologies: ["Next.js", "SQLite", "Web"],
-    href: "https://www.unyk-iota.vercel.app",
+    href: "https://unyk-iota.vercel.app",
   },
   {
     title: "Auto-Switch Network Monitor",
     description:
-      "Herramienta de automatizacion que gestiona y alterna conexiones de red inalambrica en tiempo real para mantener la estabilidad del enlace.",
-    technologies: ["Python", "Automatizacion", "Redes"],
+      "Herramienta de automatización que gestiona y alterna conexiones de red inalámbrica en tiempo real para mantener la estabilidad del enlace.",
+    technologies: ["Python", "Automatización", "Redes"],
   },
   {
-    title: "Blog_bento",
+    title: "Blog Bento",
     description:
-      "Plataforma personal modular con soporte multilenguaje, disenada bajo principios de alto contraste y eficiencia de carga.",
+      "Plataforma personal modular con soporte multilenguaje, diseñada bajo principios de alto contraste y eficiencia de carga.",
     technologies: ["Next.js", "i18n", "Arquitectura Modular"],
   },
 ];
@@ -65,8 +65,8 @@ export default function SectionProjects({
               </h2>
             </div>
             <p className="mt-4 md:mt-0 text-sm leading-relaxed text-[var(--text-secondary)] max-w-md md:text-left lg:text-right">
-              Productos y herramientas donde el criterio tecnico se traduce en
-              uso concreto, conversion y operacion sostenible.
+              Productos y herramientas donde el criterio técnico se traduce en
+              uso concreto, conversión y operación sostenible.
             </p>
           </div>
         </RevealOnScroll>
@@ -125,29 +125,31 @@ export default function SectionProjects({
                   ))}
                 </ul>
 
-                <a
-                  href={FEATURED_PROJECT.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 min-h-11 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
-                >
-                  Ver proyecto
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                {FEATURED_PROJECT.href ? (
+                  <a
+                    href={FEATURED_PROJECT.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 min-h-11 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
                   >
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
+                    Ver proyecto
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                ) : null}
               </div>
             </div>
 
@@ -186,29 +188,31 @@ export default function SectionProjects({
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)] flex-1 mb-6 max-w-[58ch]">
                   {project.description}
                 </p>
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 min-h-11 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
-                >
-                  Ver proyecto
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 min-h-11 inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-widest uppercase rounded-sm bg-white text-[var(--bg-dark)] hover:bg-[var(--bg-muted)] transition-colors duration-300"
                   >
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
+                    Ver proyecto
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                ) : null}
                 <div className="flex flex-wrap gap-2 mt-auto">
                   {project.technologies.map((tech) => (
                     <span

@@ -18,9 +18,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Patricio Martinez — Full Stack Developer",
+  title: "Patricio Martínez | Full Stack Developer",
   description:
-    "Portfolio profesional de Patricio Martinez. Full Stack Developer con enfoque en DevOps, SysAdmin y Ciberseguridad. Buenos Aires, Argentina.",
+    "Portfolio profesional de Patricio Martínez. Full Stack Developer con enfoque en DevOps y SysAdmin, y ciberseguridad como interés. Buenos Aires, Argentina.",
 };
 
 export default function RootLayout({
